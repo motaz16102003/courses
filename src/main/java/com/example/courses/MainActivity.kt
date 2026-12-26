@@ -39,28 +39,35 @@ fun AppPreview() = AppTheme { App() }
 data class Course(val name: String, val count: Int, @DrawableRes val image: Int)
 
 val courses = listOf(
-    Course("Architecture", 58, R.drawable.image1),
-    Course("Business", 78, R.drawable.image2),
-    Course("Crafts", 121, R.drawable.image3),
-    Course("Culinary", 118, R.drawable.image4),
-    Course("Design", 423, R.drawable.image1),
-    Course("Fashion", 92, R.drawable.image2),
-    Course("Film", 165, R.drawable.image3),
-    Course("Gaming", 164, R.drawable.image4),
-    Course("Photography", 321, R.drawable.image1),
-    Course("Tech", 118, R.drawable.image2)
+    Course("Architecture", 58, R.drawable.architecture),
+    Course("Automotive", 30, R.drawable.automotive),
+    Course("Biology", 90, R.drawable.biology),
+    Course("Crafts", 121, R.drawable.crafts),
+    Course("Business", 78, R.drawable.business),
+    Course("Culinary", 118, R.drawable.culinary),
+    Course("Design", 423, R.drawable.design),
+    Course("Ecology", 28, R.drawable.ecology),
+    Course("Engineering", 67, R.drawable.engineering),
+    Course("Fashion", 92, R.drawable.fashion),
+    Course("Finance", 100, R.drawable.finance),
+    Course("Film", 165, R.drawable.film),
+    Course("Gaming", 37, R.drawable.gaming),
+    Course("Geology", 290, R.drawable.geology)
 )
 
 @Composable
 fun App() {
+    Column(Modifier.fillMaxSize().safeDrawingPadding()) {
+    Text("Daydream", Modifier.padding(16.dp), style = MaterialTheme.typography.headlineMedium)
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
-        modifier = Modifier.fillMaxSize().safeDrawingPadding(),
+        modifier = Modifier.weight(1f),
         contentPadding = PaddingValues(8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         items(courses) { CourseCard(it) }
+    }
     }
 }
 
@@ -71,7 +78,7 @@ fun CourseCard(course: Course) {
             Image(
                 painterResource(course.image),
                 contentDescription = course.name,
-                modifier = Modifier.size(68.dp),
+                modifier = Modifier.size(width = 63.dp, height = 84.dp),
                 contentScale = ContentScale.Crop
             )
             Column(Modifier.padding(start = 12.dp, top = 8.dp, end = 4.dp)) {
